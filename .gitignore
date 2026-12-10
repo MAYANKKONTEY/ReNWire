@@ -41,3 +41,14 @@ example
 # generated native folders
 /ios
 /android
+
+# env (keep .env.example)
+.env
+
+# supabase cli
+supabase/.temp/
+supabase/.branches/
+
+# e2e smoke output
+e2e/.dist/
+e2e/.shots/

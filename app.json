@@ -1,37 +1,72 @@
 {
   "expo": {
-    "name": "renwire",
+    "name": "ReNWire",
     "slug": "renwire",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "renwire",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0A0A0C",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "app.renwire.mobile",
+      "supportsTablet": true,
+      "config": { "usesNonExemptEncryption": false }
     },
     "android": {
+      "package": "app.renwire.mobile",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0A0A0C",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "allowBackup": false,
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "server",
-      "favicon": "./assets/images/favicon.png"
+      "output": "single",
+      "bundler": "metro",
+      "favicon": "./assets/images/favicon.png",
+      "name": "ReNWire",
+      "backgroundColor": "#0A0A0C",
+      "themeColor": "#0A0A0C"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#0A0A0C",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 96
         }
+      ],
+      [
+        "expo-secure-store",
+        { "faceIDPermission": "Use Face ID to unlock the app." }
+      ],
+      [
+        "expo-local-authentication",
+        { "faceIDPermission": "Use Face ID to unlock the app." }
+      ],
+      [
+        "expo-notifications",
+        { "color": "#7CE3C6", "defaultChannel": "reminders" }
+      ],
+      "expo-sharing",
+      [
+        "expo-alternate-app-icons",
+        [
+          {
+            "name": "Discreet",
+            "ios": "./assets/images/icon-discreet.png",
+            "android": {
+              "foregroundImage": "./assets/images/icon-discreet-foreground.png",
+              "backgroundColor": "#ECECF0"
+            }
+          }
+        ]
       ]
     ],
     "experiments": {
