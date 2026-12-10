@@ -127,7 +127,7 @@ npm install
 cp .env.example .env
 ```
 
-Open `.env` and fill in `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`, from Supabase › Project Settings › API. Use the **anon** key, never the service-role key. Then set up the database and Auth as in [README › Setup › Supabase](../README.md#2-supabase).
+Open `.env` and fill in `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`, from Supabase › Project Settings › API. Use the **anon** key, never the service-role key. Then set up the database and Auth as in [Set up Supabase](#set-up-supabase) below.
 
 ```bash
 npx expo start
@@ -137,6 +137,42 @@ Then:
 - press **w** to open the web app in your browser;
 - press **a** for the Android emulator, or **i** for the iOS simulator (Mac only);
 - or scan the QR code: with **Expo Go** on Android, or with the Camera app on iPhone.
+
+### Set up Supabase
+
+1. Create a project at supabase.com, or run one locally with the Supabase CLI.
+2. Apply the schema. Either paste `supabase/migrations/20261210000000_init.sql` into the SQL editor, or use the CLI:
+
+   ```bash
+   supabase link --project-ref YOUR_REF
+   ```
+
+   ```bash
+   supabase db push
+   ```
+
+3. In **Authentication** settings:
+   - turn on **anonymous sign-ins** (used by "Start privately");
+   - add your redirect URLs: `renwire://**` and your web origin.
+4. Deploy the Edge Functions:
+
+   ```bash
+   supabase functions deploy sos-ping
+   ```
+
+   ```bash
+   supabase functions deploy delete-account
+   ```
+
+   The functions read `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`, which Supabase normally injects. If your project doesn't provide them, set them with `supabase secrets set`.
+
+   Optional secrets:
+   - `ALLOWED_ORIGINS`: a comma-separated list of web origins allowed by CORS. Set this in production.
+   - `EXPO_ACCESS_TOKEN`: only needed if you turn on Expo's enhanced push security.
+
+`EXPO_PUBLIC_WEB_URL` in `.env` is optional: set it to your web address so partner invite links open on the web.
+
+Partner push notifications also need an EAS project ID: run `npx eas-cli@latest init` to write `extra.eas.projectId` into the app config. Without it, SOS pings are still recorded and shown in the app.
 
 ### Features Expo Go can't run
 
@@ -202,7 +238,7 @@ The web app alone needs only the first two.
 
 ### Step 1: Production backend (Supabase)
 
-Follow [README › Setup › Supabase](../README.md#2-supabase) on a **new production project**. Don't reuse your dev project. Then:
+Follow [Set up Supabase](#set-up-supabase) on a **new production project**. Don't reuse your dev project. Then:
 
 - Turn on **anonymous sign-ins**.
 - Add redirect URLs: `renwire://**` and your web address (e.g. `https://app.example.com`).
@@ -231,7 +267,17 @@ The settings live in `vercel.json` (for Vercel) and in `public/_headers` and `pu
 1. Import the repository. Set the build command to `npm run build:web` and the publish directory to `dist`.
 2. Add the same three environment variables, then deploy.
 
-**Any other static host:** run `npm run build:web` and upload `dist/`. Then set the rules from [README › Deploy the web app](../README.md#5-deploy-the-web-app) by hand.
+**Any other static host** (Cloudflare Pages, S3 + CloudFront, …): run `npm run build:web` and upload `dist/`. Then set these rules by hand:
+- serve over **HTTPS** (install and the service worker need it);
+- answer unknown paths with `index.html` (single-page app fallback);
+- send `Cache-Control: no-cache` for `/sw.js` and `/index.html`, and long-lived caching for `/_expo/*`;
+- send `Content-Security-Policy: frame-ancestors 'none'` (or `X-Frame-Options: DENY`) as a header, because a `<meta>` CSP can't block framing.
+
+**What `npm run build:web` adds:** it runs `expo export` into `dist/`, then
+- injects a Content-Security-Policy `<meta>` that only allows scripts from your own origin and API calls to your Supabase URL;
+- generates `dist/sw.js`, a service worker that caches the app's own files so it opens offline.
+
+Add the web address to `ALLOWED_ORIGINS` for the Edge Functions and to Supabase Auth's redirect URLs.
 
 `EXPO_PUBLIC_*` values are baked in at **build** time. If you change one, deploy again.
 

@@ -1,177 +1,269 @@
-# ReNWire
+<div align="center">
+  <img src="./assets/images/icon.png" width="88" alt="ReNWire app icon">
+  <h1>ReNWire</h1>
+  <p><b>Quit one habit at a time: a private coach with no shame and no streak that resets to zero.<br>For iPhone, Android and any web browser.</b></p>
 
-Quit one habit at a time, with trigger mapping, if-then plans, friction and urge surfing instead of willpower or shame.
+  <img src="https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo&logoColor=white" alt="Expo SDK 58">
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-3FCF8E?logo=supabase&logoColor=white" alt="Supabase">
+  <img src="https://img.shields.io/badge/Web-installable%20%26%20offline-5A0FC8?logo=pwa&logoColor=white" alt="Installable offline web app">
+  <img src="https://img.shields.io/github/last-commit/MAYANKKONTEY/ReNWire" alt="Last commit">
 
-Runs on iOS, Android and web from one Expo codebase. On the web it is an installable app (PWA) that also opens offline. The backend is Supabase (Auth, Postgres with row-level security, two Edge Functions).
+  <p><a href="#what-is-renwire">What it is</a> · <a href="#how-it-helps-step-by-step">How it helps</a> · <a href="#install-it">Install</a> · <a href="#setup-for-developers">Developers</a> · <a href="#your-privacy">Privacy</a></p>
+</div>
 
-A cartoon buddy, **Wren**, shows up on the welcome screen, after urges and slips, in SOS, on empty screens and next to milestone badges. Users can turn Wren off in Preferences.
+<p align="center"><img src="./assets/readme/hero.png" width="100%" alt="Three ReNWire screens: the welcome screen with Map, Plan, Surf and Grow; the Today screen with a 100% recovery ring and a Log an urge button; the SOS screen with a breathing circle and the user's reason for quitting"></p>
 
-**How to install, run or launch it:** see [docs/install-and-launch.md](docs/install-and-launch.md). It has sections for people using the app, accountability partners, testers, developers and whoever launches it.
+## What is ReNWire?
 
-## How it works
+A habit is like a path worn into grass: the more you walk it, the deeper it gets. Willpower tries to jump off the path. ReNWire helps you **see where the path starts, put a fence there, and practise a new way**, one path at a time.
 
-| Stage | What the user does | Where it lives |
+It works for smoking and vaping, alcohol, drugs, porn, compulsive masturbation, social media, doomscrolling, gaming, sugar, fast food and procrastination. You can also add your own habit.
+
+- **No shame.** Slips are treated as information, not failure.
+- **No reset.** Your progress score never drops to zero.
+- **Private.** No email needed to start. Your notes are encrypted on your device.
+
+> [!IMPORTANT]
+> ReNWire is a self-help tool, not medical care. Stopping daily alcohol, benzodiazepines, barbiturates, GHB or opioids suddenly can be dangerous, so for these the app asks you to talk to a doctor first and switches to **Taper with doctor** mode. In a crisis, contact local emergency services.
+
+## How it helps, step by step
+
+```mermaid
+flowchart LR
+  A["1 · Pick your habits"] --> B["2 · Focus on one"] --> C["3 · Map triggers<br/>for a week"]
+  C --> D["4 · Plan: if this,<br/>then that"] --> E["5 · SOS when<br/>an urge hits"] --> F["6 · Watch your<br/>score grow"]
+  F -- "30 days at 80%+:<br/>next habit unlocks" --> B
+```
+
+<table>
+<tr>
+<td width="230"><img src="./assets/readme/pick.png" width="210" alt="Habit picker with options like porn, social media, smoking, alcohol, drugs, sugar and gaming"></td>
+<td>
+<h3>1. Pick what you want to change</h3>
+Tap every habit you want to work on. For each one, say how often it happens, how much it hurts you, and how ready you feel.<br><br>
+<b>Why it helps:</b> writing it all down honestly, with nobody judging, is the first step to changing it.
+</td>
+</tr>
+<tr>
+<td><img src="./assets/readme/focus.png" width="210" alt="Your focus screen ranking smoking first, then alcohol and social media, with a plain-English reason"></td>
+<td>
+<h3>2. Focus on one habit</h3>
+The app ranks your habits by how harmful they are, how often they happen, whether they set off your other habits, and how ready you are. It explains its choice in plain words, and you can pick a different one. The others stay in "just log" mode.<br><br>
+<b>Why it helps:</b> your energy is limited, so it goes where it counts most. After 30 days at 80% or better, the next habit unlocks.
+</td>
+</tr>
+<tr>
+<td><img src="./assets/readme/map.png" width="210" alt="Urge log asking where you are, what you are doing, and whether you acted on it"></td>
+<td>
+<h3>3. Map your triggers (week 1)</h3>
+Every time you feel an urge, log it in a few taps: when, where, how you felt, what you were doing, and whether you gave in. After 7 days, <b>Insights</b> shows your patterns, such as the hours and places where urges hit hardest.<br><br>
+<b>Why it helps:</b> urges aren't random. They follow cues like a time, a place or a feeling, and you can't plan for a trigger you haven't noticed.
+</td>
+</tr>
+<tr>
+<td><img src="./assets/readme/plan.png" width="210" alt="If-then plan: if it's after 10pm and I'm in bed with my phone, then I will put my phone on the kitchen counter"></td>
+<td>
+<h3>4. Plan ahead: "If this, then that"</h3>
+Turn each trigger into a plan, for example: <i>"If it's after 10pm and I'm in bed with my phone, then I'll put my phone on the kitchen counter."</i> The phone app reminds you just before risky times. A <b>friction checklist</b> makes the habit harder to reach, for example by charging your phone outside the bedroom or installing a blocker.<br><br>
+<b>Why it helps:</b> you decide while you're calm, so you don't have to decide in the moment the urge is strongest. If-then planning is one of the most studied tools in behaviour-change research.
+</td>
+</tr>
+<tr>
+<td><img src="./assets/readme/sos.png" width="210" alt="SOS screen with a breathing circle, the user's reason, and a Glow Grid button"></td>
+<td>
+<h3>5. Press SOS when an urge hits</h3>
+The red <b>SOS</b> button is on every screen. It starts a 5–15 minute "urge surfing" session:
+<ul>
+<li>breathe along with the circle;</li>
+<li>rate the urge every 2 minutes;</li>
+<li>read your own reason and your plan;</li>
+<li>ping your partner, or play <b>Glow Grid</b>, a short memory puzzle.</li>
+</ul>
+<b>Why it helps:</b> an urge rises, peaks and fades like a wave. Each one you ride out teaches your brain that the craving passes on its own. Busy-eyes puzzles like Glow Grid have weakened cravings in studies.
+</td>
+</tr>
+<tr>
+<td><img src="./assets/readme/progress.png" width="210" alt="Progress screen with clean days, urges resisted, money saved, a 30-day calendar and milestone badges"></td>
+<td>
+<h3>6. Watch your progress grow</h3>
+Your <b>recovery score</b> is the share of clean days in the last 30. A slip lowers it a little and never wipes it out. The progress screen also shows the urges you resisted, the money or time you saved, and 10 badges a slip can't take away.<br><br>
+<b>Why it helps:</b> a streak counter that resets to zero can turn one slip into "I've ruined it anyway". Here, a slip leads to one question, "what triggered it?", and then to a better plan.
+</td>
+</tr>
+</table>
+
+**Also inside:**
+
+| Learn the facts | Safety first | Privacy controls |
+| :---: | :---: | :---: |
+| <img src="./assets/readme/learn.png" width="200" alt="What it does page for smoking: brain and mood effects with evidence labels and what comes back after quitting"> | <img src="./assets/readme/safety.png" width="200" alt="Please talk to a doctor first: warning for alcohol withdrawal with a helpline button"> | <img src="./assets/readme/privacy.png" width="200" alt="Privacy and security settings: PIN lock, discreet mode, encryption, recovery key and export"> |
+| What each habit does to your brain, looks, communication and relationships, and what comes back after you stop. Every fact has an evidence label and a source. | Habits that are risky to stop suddenly get a medical warning and a helpline. | PIN or Face ID lock, a discreet mode that renames the app "Daily", export and delete. |
+
+## Features
+
+- **One habit at a time**: a clear ranking you can override, with the other habits in "just log" mode.
+- **Trigger mapping**: quick urge logs, plus a weekly heatmap of when and where urges hit.
+- **If-then plans and friction**: plans with suggestions for each habit, reminders on phones, and a checklist that makes the habit harder to reach.
+- **SOS button**: urge surfing with 3 breathing rhythms, your reasons, partner ping and the Glow Grid game.
+- **A score that never resets**: recovery score, longest streak, money or time saved, and milestone badges.
+- **Learn**: honest, evidence-graded facts, myths corrected, and the sources listed.
+- **Accountability partner**: an invite link for a friend, who sees only your score and SOS pings.
+- **Works anywhere**: install it from the browser, use it offline, and meet **Wren**, a friendly bird you can switch off.
+
+## Install it
+
+> [!NOTE]
+> **Not live yet.** The public link will be posted here once the web app is deployed. Until then, developers can run it on their own computer ([see below](#setup-for-developers)).
+
+No app store needed. Open the link and add it to your home screen:
+
+| iPhone / iPad | Android | Computer |
 | --- | --- | --- |
-| Onboarding | Picks habits. For each: times per day, years, harm 1–5, readiness 1–5, and which other habits it triggers. Daily alcohol, benzodiazepines, barbiturates, GHB or opioids show a blocking medical screen and force **Taper with doctor** mode. | `src/app/onboarding/*`, `src/domain/safety.ts` |
-| Priority | Ranks habits with `harm·0.35 + frequency·0.25 + keystone links·0.25 + readiness·0.15`, explains the ranking in plain English and allows an override. The top habit is **Primary**; the rest stay in **Awareness** (log only). The next habit unlocks after 30 days at ≥ 80%. | `src/domain/priority.ts`, `src/app/account/habits.tsx` |
-| Trigger mapping | Logs urges with time, place, mood, activity, intensity and whether the user acted on it. After 7 days, Insights shows a weekday × hour heatmap plus mood, place and activity breakdowns. | `src/app/log-urge.tsx`, `src/domain/insights.ts` |
-| If-then plans | "If [trigger], then I will [action]", with suggested replacements per habit. Sends a weekly local notification before each risky window (10 minutes by default; 5–30 in Preferences). | `src/app/plan-editor.tsx`, `src/domain/reminders.ts`, `src/lib/notifications.ts` |
-| SOS | One tap from every tab. An urge-surfing session (5, 10 or 15 minutes; 10 by default) with a breathing animation (Calm 4-2-6, Box 4-4-4-4 or Relax 4-7-8), an intensity check every 2 minutes, the user's "why" and best-matching plan, and optional pings to a partner. | `src/app/sos.tsx`, `src/domain/sos.ts` |
-| Learn | For each habit: what it does to your **brain & mood, looks & body, communication and relationships**, paired with what comes back after you stop and roughly when. Every claim has an evidence label (strong / moderate / mixed) and the page lists its sources; common myths are corrected. Alcohol and drugs open with a medical-safety warning. Shown as a full page (from Today and Insights), a daily fact on Today, a "What you're protecting" line in SOS, and a one-line summary during onboarding. | `src/domain/harms.ts`, `src/app/learn.tsx`, `src/components/Facts.tsx` |
-| Glow Grid | A 2.5-minute memory puzzle opened from SOS: tiles glow, go dark, you tap the ones that glowed. It gets harder as you clear rounds and eases off after a miss; there is no game over. Visual puzzles like this weakened cravings in real-world studies. | `src/domain/game.ts`, `src/app/game.tsx` |
-| Friction | A checklist per habit, seeded from templates; custom items can be added. | `src/app/friction.tsx` |
-| Progress | Recovery score = clean days in the last 30 days (or since tracking started). It never resets to zero. Also shows longest streak, urges resisted, money or time saved, and 10 milestone badges that a slip can't take away. Slips are non-judgmental: the flow asks what triggered it and offers to update the plan. | `src/domain/progress.ts`, `src/app/slip.tsx` |
-| Partner | Invited by a single-use link that expires after 72 hours. Partners see the recovery score and SOS pings only, plus the habit name if the user allows it. | `src/app/partner/*`, SQL RPCs |
-| Preferences | Show or hide Wren, tap vibration (mobile), SOS length, breathing rhythm, reminder lead time. Saved on the device only. | `src/app/account/preferences.tsx`, `src/store/prefs.ts` |
-| Privacy | PIN or biometric app lock, an app-switcher cover, discreet name and icon, neutral notification text, end-to-end encryption of free text, export, and account deletion. | `src/app/account/*`, `src/lib/crypto.ts`, `src/lib/keyStore.ts` |
+| 1. Open the link in **Safari** | 1. Open the link in **Chrome** | 1. Open the link in **Chrome** or **Edge** |
+| 2. Tap **Share** (square with an arrow) | 2. Tap **Install** on the welcome screen | 2. Click **Install** |
+| 3. Tap **Add to Home Screen**, then **Add** | 3. Open it from your home screen | 3. It opens in its own window |
 
-## Setup
+**First time?**
+- **Start privately (no email)** keeps your account on this device only. Add an email later in **Settings › Back up your account** to use it on other devices.
+- Save your **recovery key** (in **Settings › Privacy & security**). You need it to read your encrypted notes on a new device.
 
-### 1. Install
+Partners, testers, phone builds and removing the app are covered in the **[install and launch guide](./docs/install-and-launch.md)**.
 
+## Setup for developers
+
+You need **Node.js** (tested with 22) and a free **[Supabase](https://supabase.com)** project.
+
+**1. Get the code**
+```bash
+git clone https://github.com/MAYANKKONTEY/ReNWire.git
+```
+```bash
+cd ReNWire
+```
+
+**2. Install packages**
 ```bash
 npm install
 ```
 
-### 2. Supabase
+**3. Connect your Supabase project**
 
-1. Create a project at supabase.com, or run one locally with the Supabase CLI.
-2. Apply the schema. Either paste `supabase/migrations/20261210000000_init.sql` into the SQL editor, or use the CLI:
-
-   ```bash
-   supabase link --project-ref YOUR_REF
-   ```
-
-   ```bash
-   supabase db push
-   ```
-
-3. In **Authentication** settings:
-   - turn on **anonymous sign-ins** (used by "Start privately");
-   - add your redirect URLs: `renwire://**` and your web origin.
-4. Deploy the Edge Functions:
-
-   ```bash
-   supabase functions deploy sos-ping
-   ```
-
-   ```bash
-   supabase functions deploy delete-account
-   ```
-
-   The functions read `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`, which Supabase normally injects. If your project doesn't provide them, set them with `supabase secrets set`.
-
-   Optional secrets:
-   - `ALLOWED_ORIGINS`: a comma-separated list of web origins allowed by CORS. Set this in production.
-   - `EXPO_ACCESS_TOKEN`: only needed if you turn on Expo's enhanced push security.
-
-### 3. Environment
-
+Apply the database schema, turn on anonymous sign-ins, and deploy the two Edge Functions. Each step is in [Set up Supabase](./docs/install-and-launch.md#set-up-supabase). Then create your settings file:
 ```bash
 cp .env.example .env
 ```
+Open `.env` and paste your project's **URL** and **anon key**, from Supabase › Project Settings › API. Never use the service-role key.
 
-Fill in:
-- `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`. Never put the service-role key in the app.
-- `EXPO_PUBLIC_WEB_URL` (optional): makes invite links open on the web.
-
-### 4. Run
-
+**4. Start it**
 ```bash
 npx expo start
 ```
+Press **w** to open it in your browser. You can also scan the QR code with **Expo Go** on your phone.
 
-Press `w` for web.
+**Ready to put it online?** `vercel.json` (Vercel) and `public/_headers` with `_redirects` (Netlify) already hold the hosting rules. Section 5 of the [guide](./docs/install-and-launch.md#5-launch-it) covers the web deploy, phone builds and store checklists.
 
-Expo Go is enough for most screens. These features need a **development build** (`npx expo run:ios`, `npx expo run:android`, or EAS):
-- alternate (discreet) app icons;
-- Face ID;
-- remote push to partners.
-
-Partner push also needs an EAS project ID. Run `eas init` to write `extra.eas.projectId` into the app config. Without it, SOS pings are still recorded and shown in-app.
-
-### 5. Deploy the web app
-
-```bash
-npm run build:web
-```
-
-This runs `expo export` into `dist/`, then:
-- injects a Content-Security-Policy `<meta>` that only allows scripts from your own origin and API calls to your Supabase URL (read from the environment or `.env`);
-- generates `dist/sw.js`, a service worker that caches the app's own static files so it opens offline.
-
-Upload `dist/` to any static host (Vercel, Netlify, Cloudflare Pages, S3 + CloudFront). `vercel.json` (Vercel) and `public/_headers` + `public/_redirects` (Netlify) already set the rules below. On other hosts, set them yourself. The host must:
-- serve over **HTTPS** (install and the service worker need it);
-- answer unknown paths with `index.html` (single-page app fallback);
-- send `Cache-Control: no-cache` for `/sw.js` and `/index.html`, and long-lived caching for `/_expo/*`;
-- send `Content-Security-Policy: frame-ancestors 'none'` (or `X-Frame-Options: DENY`) as a header, because a `<meta>` CSP can't block framing.
-
-Add the web URL to `ALLOWED_ORIGINS` for the Edge Functions and to Supabase Auth's redirect URLs.
-
-**Installing.** Chrome, Edge and Android show an **Install** button on Today, Welcome and Settings. On iPhone and iPad (Safari) the same card explains Share → Add to Home Screen. The installed app opens full screen; a long press on the icon offers **SOS** and **Log an urge** shortcuts. In discreet mode the page title, manifest, icon and home-screen name switch to "Daily". This applies to installs made after switching. Browsers keep the name of an app that's already installed.
-
-**Offline.** The last data the app saw is kept on the device. Without a connection it opens with that data and an "Offline" notice. SOS works, and urge logs and slips are queued and sent when the connection returns. Changes to plans, friction and settings need a connection.
-
-**Updates.** A new deploy shows a "New version ready · Reload" pill. It never appears during SOS and never reloads on its own.
-
-## Scripts
+<details>
+<summary><b>Tests and checks</b></summary>
 
 | Command | What it checks |
 | --- | --- |
-| `npm test` | Jest unit tests for the pure domain logic and crypto: priority engine, safety rules, progress, insights, reminders, SOS timing, recovery-code round-trips. |
-| `npm run test:db` | Applies the migration to a scratch Postgres (with a minimal `auth` stub) and runs the RLS and RPC tests in `supabase/tests/`. Needs `psql` and a Postgres server (tested on 16); set `PGHOST`, `PGPORT` and `PGUSER`. |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run lint` | ESLint (Expo config, including React Compiler rules) |
-| `npm run build:web` | Production web build into `dist/`, with the CSP and service worker (see *Deploy the web app*). |
-| `npm run e2e` | Runs `build:web` against an in-memory Supabase mock and drives the real UI through onboarding, urge log, SOS, plans, progress and badges, insights, settings, preferences, privacy and the partner invite. Then checks the installable app: manifest and icons, service worker, an offline restart, SOS offline, and an urge logged offline that syncs on reconnect. Fails on any page error or CSP violation. Needs `playwright` and Chromium (`npx playwright install chromium`). Screenshots go to `e2e/.shots/`. |
+| `npm run typecheck` | TypeScript |
+| `npm run lint` | ESLint, including React Compiler rules |
+| `npm test` | Unit tests: priority engine, safety rules, progress, insights, reminders, SOS timing, crypto, habit facts, Glow Grid |
+| `npm run test:db` | Database schema and row-level security tests. Needs Postgres and `psql`, with `PGHOST`, `PGPORT` and `PGUSER` set. |
+| `npm run build:web` | Production web build into `dist/`, with a strict Content-Security-Policy and an offline service worker |
+| `npm run e2e` | Clicks through the real web app against a mock backend, offline mode included. Needs Playwright and Chromium. |
 
-## Folder structure
+</details>
+
+## How it works
+
+```mermaid
+flowchart LR
+  subgraph Device["Your phone or browser"]
+    UI["ReNWire app<br/>Expo: iOS · Android · Web"]
+    ENC["Encrypts your notes<br/>key stays on the device"]
+    OFF["Offline copy<br/>+ send-later queue"]
+  end
+  subgraph Cloud["Supabase"]
+    AUTH["Sign-in<br/>email or private"]
+    DB[("Postgres<br/>row-level security")]
+    FN["Edge Functions<br/>sos-ping · delete-account"]
+  end
+  UI --> ENC --> DB
+  UI <--> OFF
+  UI --> AUTH
+  UI --> FN --> P["Partner's phone"]
+```
+
+- One **Expo** codebase builds the iPhone app, the Android app and the installable web app.
+- The decision logic is plain, tested TypeScript in `src/domain/`: priority ranking, safety rules, scores, insights and the game.
+- **Supabase** stores the data. Database rules (row-level security) make sure each person can only read their own rows.
+- Without a connection, SOS still works. Urge logs and slips wait in a queue and sync when you're back online.
+
+## Your privacy
+
+- **Your words stay yours.** Your "why", plans, notes and custom names are encrypted on your device before they're sent. The server only stores scrambled text.
+- **Partners see very little:** your score and SOS pings, plus the habit's name only if you allow it.
+- **No ads and no analytics.** The app includes no tracking libraries.
+- **You're in control.** You can export everything as a file, or delete your account and all its data.
+
+<details>
+<summary><b>Technical privacy model</b></summary>
+
+- **Encrypted on the device** (XChaCha20-Poly1305, with a 256-bit key that never leaves the device): the "why" note, if-then text, urge and slip notes, and custom habit and friction names. The server stores only ciphertext.
+- **Stored in plaintext**: which habits, frequencies, ratings, timestamps, intensity, and the mood, place and activity codes. These are encrypted at rest by the provider and protected by RLS. The server needs them to compute a partner's view of the score and to enforce safety rules. Anyone with database admin access can see them.
+- **New device**: enter the 54-character recovery key under Settings › Privacy. If the key is lost, only the encrypted fields can be reset; scores and logs are kept.
+- **Key storage**: Keychain or Keystore on mobile (`WHEN_UNLOCKED_THIS_DEVICE_ONLY`). On the web, keys and the session live in `localStorage`, so the web build adds a strict Content-Security-Policy (no inline or third-party scripts).
+- **Offline copy**: the last rows from the server are kept on the device for each user. Free text stays encrypted in that copy. The copy is deleted on sign-out. The service worker caches only the app's own files, never API responses.
+
+</details>
+
+<details>
+<summary><b>Known limitations</b></summary>
+
+- Reminders are local notifications, so they only work in the phone apps. iOS allows 64 pending notifications; the app caps itself at 60 and tells you when a plan only got some of its days.
+- Discreet mode changes the in-app name, the notification titles and the launcher icon. iOS and Android can't rename the label under the icon, so it stays "ReNWire".
+- On Android the app-switcher cover is best effort.
+- Anonymous accounts are tied to one device until you add an email.
+- Offline, only urge logs and slips are queued. Plans, friction items and settings need a connection.
+- Badges are remembered per device.
+- An installed web app can't rename itself. Discreet mode only affects installs made after you turn it on.
+
+</details>
+
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
 src/
-  app/                  Expo Router screens
-    (auth)/             welcome, email sign-in
-    onboarding/         select → details → safety → why → priority
-    (tabs)/             today, insights, plan, progress, settings (+ floating SOS)
-    account/            habits & priority, preferences, privacy, PIN, recovery key
-    partner/            invite / manage, accept, people I support
-    sos.tsx, game.tsx, learn.tsx, log-urge.tsx, slip.tsx, plan-editor.tsx, friction.tsx
-  domain/               Pure, tested logic: priority, safety, progress, insights, reminders, SOS, milestones,
-                        habit facts (harms.ts), Glow Grid rules
-  lib/                  Platform code: Supabase client, crypto, key store, app lock,
-                        notifications, offline outbox + read cache, PWA, sharing, discreet icon
-  services/api.ts       All database access; encrypts and decrypts at this boundary
-  store/                Zustand stores: session, data, lock, prefs, onboarding draft
-  components/           UI kit and visual components (Wren mascot, badges, score ring, heatmap,
-                        breathing circle, install card)
-public/                 Web: HTML template, manifests (normal + discreet), app icons
-scripts/build-web.mjs   Web build: export + CSP + service worker
-supabase/
-  migrations/           Schema, RLS, RPCs
-  functions/            sos-ping, delete-account (Deno)
-  tests/                SQL tests and runner
-e2e/smoke.mjs           Web UI smoke test with a mocked backend
-docs/                   Install and launch guide; edge cases and security notes per module
-vercel.json             Vercel build, SPA fallback and headers
-public/_headers, _redirects  Same rules for Netlify
+  app/            Screens (Expo Router): onboarding, tabs, SOS, Glow Grid, Learn, partner, settings
+  domain/         Pure, tested logic: priority, safety, progress, insights, reminders, facts, game
+  lib/            Device code: Supabase client, encryption, app lock, notifications, offline, PWA
+  services/       All database access (encrypts and decrypts here)
+  store/          App state (Zustand)
+  components/     UI kit, Wren mascot, badges, charts
+supabase/         Database schema, security rules, Edge Functions, SQL tests
+public/           Web app manifest, icons, host rules
+scripts/          Web build (CSP + service worker)
+e2e/              End-to-end test with a mock backend
+docs/             Install and launch guide, edge cases and security notes
 ```
 
-## Privacy model
+</details>
 
-- **Encrypted on the device** (XChaCha20-Poly1305, with a 256-bit key that never leaves the device): the "why" note, if-then text, urge and slip notes, custom habit and friction names. The server stores only ciphertext.
-- **Stored in plaintext** (encrypted at rest by the provider and protected by RLS): which habits, frequencies, ratings, timestamps, intensity, and the enumerated mood, place and activity codes. The server needs these to compute a partner's view of the recovery score and to enforce safety constraints. Anyone with database admin access can see them. Encrypting them too would mean dropping server-side partner scores.
-- **Moving to a new device**: the user enters a 54-character recovery key (with a checksum) under Settings › Privacy. If the key is lost, the user can reset only the encrypted fields; scores and logs are kept.
-- **Key storage**: Keychain or Keystore on mobile (`WHEN_UNLOCKED_THIS_DEVICE_ONLY`). On web, keys and the session live in `localStorage`, so `npm run build:web` adds a strict Content-Security-Policy (no inline or third-party scripts).
-- **Offline copy**: the last server rows are kept on the device, per user, so the app opens offline. Free text stays encrypted in that copy, exactly as on the server; the structured fields above are plaintext, as on the server. The copy is deleted on sign-out. The service worker caches only the app's own static files, never API responses.
+## Tech stack
 
-## Known limitations
+Expo SDK 58 · React Native · Expo Router · TypeScript · Zustand · Supabase (Auth, Postgres, Edge Functions) · @noble/ciphers (XChaCha20-Poly1305) · Jest · Playwright
 
-- Reminders are local notifications, so they only work in the mobile apps. iOS allows 64 pending notifications; the app caps itself at 60 and tells the user when a plan only got some days.
-- Discreet mode changes the in-app name, notification titles and the launcher **icon**. iOS and Android can't rename the launcher label at runtime, so the label under the icon stays "ReNWire".
-- On Android the app-switcher cover is best effort. Use `expo-screen-capture` (FLAG_SECURE) if you also want screenshots blocked.
-- Anonymous accounts are tied to one device until the user adds an email.
-- Offline, only urge logs and slips are queued. Plans, friction items and settings need a connection.
-- Badges are remembered per device. On a new device, badges based on urges older than 90 days are not re-awarded.
-- The web app can't rename itself once installed. Discreet mode only affects installs made after it's turned on.
+## More docs
 
-See `docs/edge-cases-and-security.md` for module-by-module detail.
+- [Install and launch guide](./docs/install-and-launch.md): for users, partners, testers, developers and the person launching it
+- [Edge cases and security notes](./docs/edge-cases-and-security.md): module by module
+
+**Contributing:** issues and pull requests are welcome. Run `npm run typecheck`, `npm run lint` and `npm test` before opening one.
+
+<div align="center">
+  <sub>Built by <a href="https://github.com/MAYANKKONTEY">MAYANKKONTEY</a> · Wren says: one urge at a time 🐦</sub>
+</div>
