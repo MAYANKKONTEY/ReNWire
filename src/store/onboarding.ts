@@ -116,7 +116,8 @@ export function draftErrors(d: HabitDraft): string[] {
   const f = parseNum(d.frequencyPerDay);
   const y = parseNum(d.years);
   if (f === null || f < 0 || f > 200) errs.push('How often (0–200 a day)');
-  if (y === null || y < 0 || y > 80) errs.push('How many years (0–80)');
+  // Years is optional: blank is saved as 0.
+  if (d.years.trim() && (y === null || y < 0 || y > 80)) errs.push('How many years (0–80)');
   if (!d.harm) errs.push('How harmful it feels');
   if (!d.readiness) errs.push('How ready you are');
   if (d.key === 'custom' && !d.customLabel.trim()) errs.push('A name for this habit');

@@ -9,7 +9,7 @@ import { goBack } from '@/lib/nav';
 import { shareText } from '@/lib/share';
 import type { MyPartner } from '@/lib/types';
 import * as api from '@/services/api';
-import { space } from '@/theme';
+import { colors, space } from '@/theme';
 
 function inviteUrl(token: string) {
   const web = process.env.EXPO_PUBLIC_WEB_URL;
@@ -22,6 +22,8 @@ export default function Partners() {
   const [link, setLink] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** Neutral status ("Copied.") — kept apart from errors so it isn't shown in red. */
+  const [note, setNote] = useState<string | null>(null);
 
   const load = useCallback(() => {
     api
@@ -34,14 +36,15 @@ export default function Partners() {
   async function invite() {
     setBusy(true);
     setError(null);
+    setNote(null);
     try {
       const { token } = await api.createPartnerInvite();
       const url = inviteUrl(token);
       setLink(url);
       load();
       const res = await shareText(`I’d like you to be my accountability partner. You’ll only see my progress score and when I need support. Accept here (link expires in 72 hours): ${url}`);
-      if (res === 'copied') setError('Link copied to clipboard.');
-      else if (res === 'unavailable') setError('Link ready — copy it above and send it yourself.');
+      if (res === 'copied') setNote('Link copied to clipboard.');
+      else if (res === 'unavailable') setNote('Link ready — copy it above and send it yourself.');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not create invite');
     } finally {
@@ -95,10 +98,21 @@ export default function Partners() {
           </T>
           <Button kind="secondary" label="Copy link" onPress={() =>
               Clipboard.setStringAsync(link)
-                .then(() => setError('Copied.'))
-                .catch(() => setError('Couldn’t copy. Select the link above and copy it manually.'))
+                .then(() => {
+                  setError(null);
+                  setNote('Copied.');
+                })
+                .catch(() => {
+                  setNote(null);
+                  setError('Couldn’t copy. Select the link above and copy it manually.');
+                })
             } />
         </Card>
+      ) : null}
+      {note ? (
+        <T v="small" style={{ color: colors.info }} live>
+          {note}
+        </T>
       ) : null}
       <ErrorText error={error} />
 

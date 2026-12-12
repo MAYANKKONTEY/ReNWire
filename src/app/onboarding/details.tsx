@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 
 import { FactsPeek } from '@/components/Facts';
 import { StepHeader } from '@/components/StepHeader';
@@ -9,6 +9,17 @@ import { SAFETY_COPY } from '@/domain/safety';
 import { draftErrors, draftLabel, safetyOf, useOnboarding } from '@/store/onboarding';
 import { colors, space } from '@/theme';
 
+/** Quick answers for "how often". Values sit on the priority engine's log scale (capped at 20/day). */
+const FREQ = [
+  { key: '0.3', label: 'A few times a week' },
+  { key: '1', label: 'About once a day' },
+  { key: '3', label: '2–4 a day' },
+  { key: '7', label: '5–10 a day' },
+  { key: '15', label: '10–20 a day' },
+  { key: '25', label: '20+ a day' },
+] as const;
+type FreqKey = (typeof FREQ)[number]['key'];
+
 /** Step 2: per-habit questions. One habit per screen: /onboarding/details?i=N */
 export default function HabitDetails() {
   const { i } = useLocalSearchParams<{ i: string }>();
@@ -17,6 +28,7 @@ export default function HabitDetails() {
   const clientKey = order[idx];
   const d = clientKey ? drafts[clientKey] : undefined;
   const errors = useMemo(() => (d ? draftErrors(d) : []), [d]);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   if (!d) {
     // Deep-linked with a stale index (e.g. after removing a habit).
@@ -51,15 +63,20 @@ export default function HabitDetails() {
       <StepHeader step={2} of={5} title={`${def.emoji}  ${draftLabel(d)}`} subtitle={`Habit ${idx + 1} of ${order.length}. Rough answers are fine.`} />
       <FactsPeek habit={d.key} />
 
-      <Stack>
+      <Stack gap={space.sm}>
+        <T v="label">How often? ({def.unit})</T>
+        <ChipGroup<FreqKey>
+          options={FREQ}
+          value={FREQ.find((f) => f.key === d.frequencyPerDay)?.key ?? null}
+          onChange={(v) => patch({ frequencyPerDay: typeof v === 'string' ? v : '' })}
+        />
         <Field
-          label={`How often per day? (${def.unit})`}
+          label="Or type a number per day"
           keyboardType="decimal-pad"
           value={d.frequencyPerDay}
           onChangeText={(v) => patch({ frequencyPerDay: v })}
           placeholder="e.g. 3, or 0.5 for every other day"
         />
-        <Field label="For how many years?" keyboardType="decimal-pad" value={d.years} onChangeText={(v) => patch({ years: v })} placeholder="e.g. 2" />
       </Stack>
 
       <Stack gap={space.sm}>
@@ -111,15 +128,22 @@ export default function HabitDetails() {
         </Card>
       ) : null}
 
-      {def.savings ? (
-        <Field
-          label={`${def.savingsUnitLabel} (optional)`}
-          keyboardType="decimal-pad"
-          value={def.savings === 'money' ? d.costPerUnit : d.minutesPerUnit}
-          onChangeText={(v) => patch(def.savings === 'money' ? { costPerUnit: v } : { minutesPerUnit: v })}
-          hint={def.savings === 'money' ? 'Used to show money saved. Currency can be changed in Settings.' : 'Used to show time saved.'}
-        />
-      ) : null}
+      {moreOpen ? (
+        <Stack>
+          <Field label="For how many years? (optional)" keyboardType="decimal-pad" value={d.years} onChangeText={(v) => patch({ years: v })} placeholder="e.g. 2" />
+          {def.savings ? (
+            <Field
+              label={`${def.savingsUnitLabel} (optional)`}
+              keyboardType="decimal-pad"
+              value={def.savings === 'money' ? d.costPerUnit : d.minutesPerUnit}
+              onChangeText={(v) => patch(def.savings === 'money' ? { costPerUnit: v } : { minutesPerUnit: v })}
+              hint={def.savings === 'money' ? 'Used to show money saved. Currency can be changed in Settings.' : 'Used to show time saved.'}
+            />
+          ) : null}
+        </Stack>
+      ) : (
+        <Button kind="ghost" label={def.savings ? '+ Add years and cost (optional)' : '+ Add how many years (optional)'} onPress={() => setMoreOpen(true)} />
+      )}
 
       <Row>
         <T v="small" style={{ color: colors.textFaint }}>

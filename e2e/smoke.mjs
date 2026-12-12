@@ -193,7 +193,8 @@ async function handle(route) {
 
 // ---------- drive the UI ----------
 const browser = await chromium.launch();
-const context = await browser.newContext({ viewport: { width: 420, height: 900 }, deviceScaleFactor: 1 });
+// E2E_WIDTH / E2E_HEIGHT: rerun at another phone size (e.g. 360×740 for small Android phones).
+const context = await browser.newContext({ viewport: { width: Number(process.env.E2E_WIDTH) || 420, height: Number(process.env.E2E_HEIGHT) || 900 }, deviceScaleFactor: 1 });
 const page = await context.newPage();
 const errors = [];
 // Failed requests are expected while the network is down; anything else is a bug.
@@ -264,8 +265,7 @@ try {
   });
   await step('details-social', async () => {
     await press(/^Continue|^Next/);
-    await fill(/How often per day/, '25');
-    await fill(/how many years/, '6');
+    await click('20+ a day', { exact: true });   // quick-pick chip, no typing
     await radio('Harm', 3);
     await radio('Readiness', 4);
     await page.getByText(/Feeds are built to keep you scrolling/).filter({ visible: true }).waitFor({ timeout: 3000 });
@@ -273,16 +273,16 @@ try {
   });
   await step('details-smoking', async () => {
     await press(/Next habit/);
-    await fill(/How often per day/, '12');
-    await fill(/how many years/, '4');
+    await fill(/type a number per day/, '12');
     await radio('Harm', 5);
     await radio('Readiness', 3);
+    await click('+ Add years and cost (optional)', { exact: true });
+    await fill(/how many years/, '4');
     await fill(/\(optional\)/, '0.6');
   });
   await step('details-alcohol', async () => {
     await press(/Next habit/);
-    await fill(/How often per day/, '3');
-    await fill(/how many years/, '5');
+    await click('2–4 a day', { exact: true });
     await radio('Harm', 4);
     await radio('Readiness', 3);
     await click('Smoking / vaping', { exact: true }); // alcohol triggers smoking

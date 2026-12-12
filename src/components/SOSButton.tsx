@@ -41,5 +41,5 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     elevation: 8,
   },
-  text: { color: '#fff', fontWeight: '800', fontSize: 16, letterSpacing: 1 },
+  text: { color: colors.sosInk, fontWeight: '800', fontSize: 16, letterSpacing: 1 },
 });

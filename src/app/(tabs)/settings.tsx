@@ -24,6 +24,7 @@ export default function SettingsTab() {
   const { isAnonymous, signOut, linkEmail } = useSession();
   const [name, setName] = useState(profile?.displayName ?? '');
   const [currency, setCurrency] = useState(profile?.currency ?? 'USD');
+  const [why, setWhy] = useState(profile?.whyNote ?? '');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
@@ -32,7 +33,8 @@ export default function SettingsTab() {
   async function saveProfile() {
     setErr(null);
     try {
-      await updateProfile({ displayName: name, currency: currency.trim().toUpperCase() });
+      const whyChanged = why.trim() !== (profile?.whyNote ?? '').trim();
+      await updateProfile({ displayName: name, currency: currency.trim().toUpperCase(), ...(whyChanged ? { whyNote: why } : {}) });
       setMsg('Saved');
     } catch (e) {
       setErr(e instanceof Error ? e.message : 'Could not save');
@@ -58,6 +60,7 @@ export default function SettingsTab() {
       <InstallCard />
 
       <Card>
+        <Field label="My reason (shown during SOS)" multiline value={why} onChangeText={setWhy} maxLength={1500} hint="Encrypted on this device before it’s saved." />
         <Field label="Name (shown to partners)" value={name} onChangeText={setName} maxLength={40} />
         <Field label="Currency (ISO code)" value={currency} onChangeText={setCurrency} maxLength={3} autoCapitalize="characters" />
         <ErrorText error={err} />

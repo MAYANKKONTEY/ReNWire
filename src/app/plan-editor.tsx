@@ -21,6 +21,7 @@ const KINDS: { key: TriggerKind; label: string }[] = [
   { key: 'custom', label: 'Other' },
 ];
 const DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
 const MINUTES = [0, 15, 30, 45];
 
@@ -158,9 +159,17 @@ export default function PlanEditor() {
             ))}
           </Row>
           <T v="label">On</T>
-          <Row>
+          {/* Seven equal-width chips so the row fits a 320 px phone without clipping Saturday. */}
+          <Row gap={6}>
             {DAYS.map((d, i) => (
-              <Chip key={i} label={d} selected={days.includes(i)} onPress={() => setDays((cur) => (cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i]))} />
+              <Chip
+                key={i}
+                label={d}
+                accessibilityLabel={DAY_NAMES[i]}
+                style={{ flex: 1, paddingHorizontal: 0, alignItems: 'center' }}
+                selected={days.includes(i)}
+                onPress={() => setDays((cur) => (cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i]))}
+              />
             ))}
           </Row>
           <ToggleRow

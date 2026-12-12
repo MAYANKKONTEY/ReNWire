@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
-import { colors } from '@/theme';
+import { colors, font } from '@/theme';
 
 export function ScoreRing({ value, size = 160, label = 'Recovery score' }: { value: number; size?: number; label?: string }) {
   const stroke = 12;
@@ -36,6 +36,6 @@ export function ScoreRing({ value, size = 160, label = 'Recovery score' }: { val
 
 const styles = StyleSheet.create({
   center: { alignItems: 'center', justifyContent: 'center' },
-  value: { color: colors.text, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  value: { color: colors.text, fontFamily: font.pixel, fontWeight: 'normal', fontVariant: ['tabular-nums'] },
   label: { color: colors.textDim, fontSize: 12, marginTop: 2 },
 });

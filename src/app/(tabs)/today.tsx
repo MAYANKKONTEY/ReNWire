@@ -6,7 +6,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { DailyFactCard } from '@/components/Facts';
 import { Mascot } from '@/components/Mascot';
 import { ScoreRing } from '@/components/ScoreRing';
-import { Bar, Button, Card, Row, Screen, Stack, T } from '@/components/ui';
+import { Bar, Button, Card, Chip, Row, Screen, Stack, T } from '@/components/ui';
 import { InstallCard, OfflineNotice } from '@/components/WebApp';
 import { localParts } from '@/domain/dates';
 import { HABITS } from '@/domain/habits';
@@ -88,10 +88,11 @@ export default function Today() {
         </Card>
       ) : null}
 
+      {/* 1. Where you stand: one card. */}
       <Card>
-        <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <Row style={{ justifyContent: 'space-between', alignItems: 'center' }}>
           <Stack gap={4} style={{ flex: 1 }}>
-            <T v="label">Primary focus</T>
+            <T v="label">Your focus</T>
             <T v="heading">
               {HABITS[primary.key].emoji} {habitName(primary)}
             </T>
@@ -100,29 +101,61 @@ export default function Today() {
                 Taper with doctor
               </T>
             ) : null}
-            <T v="dim">Day {progress?.totalDaysTracked ?? 1}</T>
-            <T v="small">
-              {resistedToday > 0 ? `${resistedToday} urge${resistedToday === 1 ? '' : 's'} resisted today` : 'No urges logged today'}
+            <T v="dim">
+              Day {progress?.totalDaysTracked ?? 1} ·{' '}
+              {resistedToday > 0 ? `${resistedToday} urge${resistedToday === 1 ? '' : 's'} resisted today` : 'no urges logged today'}
             </T>
           </Stack>
-          <ScoreRing value={progress?.recoveryScore ?? 1} size={112} label="30-day" />
+          <ScoreRing value={progress?.recoveryScore ?? 1} size={104} label="30-day" />
         </Row>
+        {mapping && !mapping.complete ? (
+          <Stack gap={6} style={{ marginTop: space.sm }}>
+            <T v="small">
+              Week 1 · day {mapping.daysElapsed + 1} of {MAPPING_DAYS}: log every urge. Your patterns unlock on day {MAPPING_DAYS + 1}.
+            </T>
+            <Bar value={(mapping.daysElapsed + 1) / (MAPPING_DAYS + 1)} />
+          </Stack>
+        ) : null}
       </Card>
 
-      {mapping && !mapping.complete ? (
-        <Card tone="accent">
-          <T v="heading">Trigger mapping · day {mapping.daysElapsed + 1} of {MAPPING_DAYS}</T>
-          <T v="dim">Log every urge this week — when, where, how you felt. Your insights unlock on day {MAPPING_DAYS + 1}.</T>
-          <Bar value={(mapping.daysElapsed + 1) / (MAPPING_DAYS + 1)} />
-        </Card>
-      ) : null}
-
-      <Stack gap={space.sm}>
-        <Button label="Log an urge" onPress={() => router.push({ pathname: '/log-urge', params: { habitId: primary.id } })} />
-        <Button kind="secondary" label={taper ? 'I went over my plan' : 'I slipped'} onPress={() => router.push({ pathname: '/slip', params: { habitId: primary.id } })} />
+      {/* 2. The one thing to do now. */}
+      <Stack gap={space.xs}>
+        <Button label="Log an urge" onPress={() => router.push({ pathname: '/log-urge', params: { habitId: primary.id } })} style={{ minHeight: 64 }} />
+        <Button
+          kind="ghost"
+          label={taper ? 'I went over my plan' : 'I slipped'}
+          accessibilityHint="Records a slip without judgment and helps you update your plan"
+          onPress={() => router.push({ pathname: '/slip', params: { habitId: primary.id } })}
+        />
       </Stack>
 
-      {nowPlan ? (
+      {/* 3. Other habits: quick log, left-aligned so the floating SOS button never covers them. */}
+      {awareness.length > 0 ? (
+        <Stack gap={space.sm}>
+          <T v="label">Also tracking — tap to log</T>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
+            {awareness.map((h) => (
+              <Chip
+                key={h.id}
+                emoji={HABITS[h.key].emoji}
+                label={`${habitName(h)}${h.mode === 'maintenance' ? ' · maintaining' : ''}`}
+                asButton
+                accessibilityLabel={`Log an urge for ${habitName(h)}`}
+                onPress={() => router.push({ pathname: '/log-urge', params: { habitId: h.id } })}
+              />
+            ))}
+          </View>
+        </Stack>
+      ) : null}
+
+      {/* 4. At most one "next step" card. */}
+      {unlock?.eligible && awareness.length > 0 ? (
+        <Card tone="accent">
+          <T v="heading">Ready for the next habit</T>
+          <T v="dim">30 days at {Math.round((progress?.recoveryScore ?? 0) * 100)}%. You can add another habit to your program.</T>
+          <Button kind="secondary" label="Choose next habit" onPress={() => router.push('/account/habits')} />
+        </Card>
+      ) : nowPlan ? (
         <Card>
           <T v="label">Your plan</T>
           {isLockedText(nowPlan.triggerText) ? (
@@ -137,39 +170,17 @@ export default function Today() {
           )}
         </Card>
       ) : mapping?.complete ? (
-        <Card>
+        <Card tone="accent">
           <T v="heading">Make your first if-then plan</T>
           <T v="dim">Your week of mapping is done. Turn your top trigger into a plan.</T>
           <Button kind="secondary" label="See my triggers" onPress={() => router.push('/insights')} />
         </Card>
       ) : null}
 
+      {/* 5. Something to learn, then the install hint last. */}
       {fact && primary ? <DailyFactCard habit={primary.key} fact={fact} /> : null}
 
-      {unlock?.eligible && awareness.length > 0 ? (
-        <Card tone="accent">
-          <T v="heading">Ready for the next habit</T>
-          <T v="dim">30 days at {Math.round((progress?.recoveryScore ?? 0) * 100)}%. You can add another habit to your program.</T>
-          <Button kind="secondary" label="Choose next habit" onPress={() => router.push('/account/habits')} />
-        </Card>
-      ) : null}
-
       {!installHintDismissed ? <InstallCard compact onDismiss={() => usePrefs.getState().set({ installHintDismissed: true })} /> : null}
-
-      {awareness.length > 0 ? (
-        <Stack gap={space.sm}>
-          <T v="label">Awareness mode — just log</T>
-          {awareness.map((h) => (
-            <Card key={h.id} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <T>
-                {HABITS[h.key].emoji} {habitName(h)}
-                {h.mode === 'maintenance' ? <T v="small"> · maintaining</T> : null}
-              </T>
-              <Button kind="ghost" label="Log" onPress={() => router.push({ pathname: '/log-urge', params: { habitId: h.id } })} style={{ minHeight: 40 }} />
-            </Card>
-          ))}
-        </Stack>
-      ) : null}
     </Screen>
   );
 }

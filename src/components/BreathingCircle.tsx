@@ -73,7 +73,7 @@ export function BreathingCircle({
 
 const styles = StyleSheet.create({
   wrap: { alignItems: 'center', justifyContent: 'center', alignSelf: 'center' },
-  circle: { backgroundColor: colors.accentSoft, borderWidth: 2, borderColor: colors.accent },
+  circle: { backgroundColor: colors.infoSoft, borderWidth: 2, borderColor: colors.info },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   phase: { color: colors.text, fontSize: 20, fontWeight: '600' },
   count: { color: colors.textDim, fontSize: 15, marginTop: 4, fontVariant: ['tabular-nums'] },

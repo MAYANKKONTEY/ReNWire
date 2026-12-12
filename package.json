@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/amatic-sc": "^0.4.2",
+    "@expo-google-fonts/pixelify-sans": "^0.4.2",
     "@expo/ui": "~58.1.1",
     "@noble/ciphers": "^2.5.0",
     "@noble/hashes": "^2.5.0",

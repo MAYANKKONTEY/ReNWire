@@ -23,7 +23,7 @@ export function Heatmap({ data, max }: { data: number[][]; max: number }) {
               key={h}
               style={[
                 styles.cell,
-                { backgroundColor: v === 0 ? colors.surface2 : `rgba(124, 227, 198, ${0.2 + 0.8 * (v / Math.max(1, max))})` },
+                { backgroundColor: v === 0 ? colors.surface2 : `rgba(72, 202, 228, ${0.2 + 0.8 * (v / Math.max(1, max))})` },
               ]}
             />
           ))}

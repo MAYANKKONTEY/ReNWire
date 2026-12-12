@@ -20,7 +20,7 @@ import { formatClock } from '@/domain/sos';
 import { useScreenAwake } from '@/lib/keepAwake';
 import { goBack } from '@/lib/nav';
 import { usePrefs } from '@/store/prefs';
-import { colors, radius, space } from '@/theme';
+import { colors, font, radius, space } from '@/theme';
 
 const GAP = 8;
 const patternFor = (level: number) => makePattern(gridSize(level), tileCount(level));
@@ -98,7 +98,7 @@ export default function GlowGrid() {
   return (
     <Screen>
       <Row style={{ justifyContent: 'space-between' }}>
-        <T v="title">Glow Grid</T>
+        <T v="pixel">Glow Grid</T>
         <Button kind="ghost" label="Close" onPress={goBack} style={{ minHeight: 40 }} />
       </Row>
 
@@ -120,10 +120,10 @@ export default function GlowGrid() {
       {playing ? (
         <>
           <Row style={{ justifyContent: 'space-between' }}>
-            <T v="small">
+            <T v="small" style={{ fontFamily: font.pixel }}>
               Level {g.level} · {g.cleared} cleared
             </T>
-            <T v="small" style={{ fontVariant: ['tabular-nums'] }}>
+            <T v="small" style={{ fontFamily: font.pixel, fontVariant: ['tabular-nums'] }}>
               {left > 0 ? `${formatClock(left)} left` : 'Last round'}
             </T>
           </Row>

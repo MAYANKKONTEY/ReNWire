@@ -7,7 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "renwire",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#0A0A0C",
+    "backgroundColor": "#001233",
     "ios": {
       "bundleIdentifier": "app.renwire.mobile",
       "supportsTablet": true,
@@ -16,7 +16,7 @@
     "android": {
       "package": "app.renwire.mobile",
       "adaptiveIcon": {
-        "backgroundColor": "#0A0A0C",
+        "backgroundColor": "#001233",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -29,15 +29,15 @@
       "bundler": "metro",
       "favicon": "./assets/images/favicon.png",
       "name": "ReNWire",
-      "backgroundColor": "#0A0A0C",
-      "themeColor": "#0A0A0C"
+      "backgroundColor": "#001233",
+      "themeColor": "#001233"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0A0A0C",
+          "backgroundColor": "#001233",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 96
         }
@@ -52,7 +52,7 @@
       ],
       [
         "expo-notifications",
-        { "color": "#7CE3C6", "defaultChannel": "reminders" }
+        { "color": "#80B918", "defaultChannel": "reminders" }
       ],
       "expo-sharing",
       [

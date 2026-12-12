@@ -164,7 +164,7 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
   return (
     <Card style={{ flexBasis: '47%', flexGrow: 1, gap: 2 }}>
       <T v="small">{label}</T>
-      <T v="title" style={{ fontVariant: ['tabular-nums'] }}>
+      <T v="pixel" style={{ fontVariant: ['tabular-nums'] }}>
         {value}
       </T>
       {hint ? <T v="small" style={{ color: colors.textFaint }}>{hint}</T> : null}

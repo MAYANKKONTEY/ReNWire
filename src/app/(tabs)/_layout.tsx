@@ -25,7 +25,8 @@ export default function TabsLayout() {
           screenOptions={{
             headerShown: false,
             // Web has no safe-area inset to add, and the default height clips label descenders.
-            tabBarStyle: [{ backgroundColor: colors.bg, borderTopColor: colors.border }, Platform.OS === 'web' && { height: 60, paddingBottom: 6 }],
+            tabBarStyle: [{ backgroundColor: colors.bg, borderTopColor: colors.border }, Platform.OS === 'web' && { height: 66, paddingBottom: 8 }],
+            tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
             tabBarActiveTintColor: colors.text,
             tabBarInactiveTintColor: colors.textFaint,
             sceneStyle: { backgroundColor: colors.bg },
@@ -34,7 +35,7 @@ export default function TabsLayout() {
             <Tabs.Screen
               key={t.name}
               name={t.name}
-              options={{ title: t.title, tabBarIcon: ({ color }) => <Icon name={t.icon} color={String(color ?? colors.textFaint)} size={22} /> }}
+              options={{ title: t.title, tabBarIcon: ({ color }) => <Icon name={t.icon} color={String(color ?? colors.textFaint)} size={24} /> }}
             />
           ))}
         </Tabs>

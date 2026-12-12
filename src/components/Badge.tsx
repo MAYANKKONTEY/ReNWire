@@ -10,7 +10,7 @@ const GOLD = '#FFD166';
 export function Badge({ m, size = 64 }: { m: Milestone; size?: number }) {
   const r = 28;
   const circ = 2 * Math.PI * r;
-  const fg = m.earned ? '#14161A' : colors.textFaint;
+  const fg = m.earned ? colors.bg : colors.textFaint;
   return (
     <View
       style={[styles.wrap, { width: size + 20 }]}

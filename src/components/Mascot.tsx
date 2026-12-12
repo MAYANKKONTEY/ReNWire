@@ -12,10 +12,10 @@ import { usePrefs } from '@/store/prefs';
 export type MascotMood = 'happy' | 'wave' | 'cheer' | 'calm' | 'support' | 'sleepy' | 'proud' | 'think';
 
 const C = {
-  body: '#7CE3C6',
-  bodyDark: '#4FBF9F',
-  belly: '#DDF8F0',
-  eye: '#14161A',
+  body: '#48CAE4',
+  bodyDark: '#0096C7',
+  belly: '#E7FBFF',
+  eye: '#001233',
   beak: '#FFB86B',
   cheek: '#FF8FA3',
   heart: '#FF6B81',

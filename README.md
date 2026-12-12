@@ -41,7 +41,7 @@ flowchart LR
 <td width="230"><img src="./assets/readme/pick.png" width="210" alt="Habit picker with options like porn, social media, smoking, alcohol, drugs, sugar and gaming"></td>
 <td>
 <h3>1. Pick what you want to change</h3>
-Tap every habit you want to work on. For each one, say how often it happens, how much it hurts you, and how ready you feel.<br><br>
+Tap every habit you want to work on. For each one, tap a quick answer for how often it happens (like "about once a day"), then say how much it hurts you and how ready you feel. Years, cost and your reason for quitting are optional, and you can add them later in Settings.<br><br>
 <b>Why it helps:</b> writing it all down honestly, with nobody judging, is the first step to changing it.
 </td>
 </tr>
@@ -103,6 +103,7 @@ Your <b>recovery score</b> is the share of clean days in the last 30. A slip low
 ## Features
 
 - **One habit at a time**: a clear ranking you can override, with the other habits in "just log" mode.
+- **Simple Today screen**: one focus card, one big **Log an urge** button, and one-tap logging for the habits you're only tracking.
 - **Trigger mapping**: quick urge logs, plus a weekly heatmap of when and where urges hit.
 - **If-then plans and friction**: plans with suggestions for each habit, reminders on phones, and a checklist that makes the habit harder to reach.
 - **SOS button**: urge surfing with 3 breathing rhythms, your reasons, partner ping and the Glow Grid game.
@@ -252,6 +253,12 @@ docs/             Install and launch guide, edge cases and security notes
 ```
 
 </details>
+
+## Look and feel
+
+- **Colours:** navy and slate for backgrounds and cards, spring green for buttons and progress, and ocean blue for links, tips and the breathing circle. Every text colour passes WCAG AA contrast on every background it sits on.
+- **Fonts:** [Amatic SC](https://fonts.google.com/specimen/Amatic+SC) for titles and [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) for the Glow Grid game and score numbers. Both are free under the [SIL Open Font License 1.1](https://openfontlicense.org) and ship inside the app, so nothing loads from Google at runtime. Body text uses the phone's own font so it stays easy to read.
+- **Big targets:** buttons are at least 56 px tall and chips 48 px, so they're easy to hit with a thumb.
 
 ## Tech stack
 

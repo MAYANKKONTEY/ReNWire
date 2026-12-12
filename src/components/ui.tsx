@@ -1,6 +1,6 @@
 /**
  * Minimal UI kit. Every interactive element has an accessibility role/label and
- * a ≥44pt hit target.
+ * a ≥48pt hit target (buttons 56, chips 48).
  */
 import * as Haptics from 'expo-haptics';
 import { createContext, type ReactNode, useContext } from 'react';
@@ -95,6 +95,7 @@ export function T({
   center,
   numberOfLines,
   selectable,
+  live,
 }: {
   children: ReactNode;
   v?: Variant;
@@ -102,12 +103,15 @@ export function T({
   center?: boolean;
   numberOfLines?: number;
   selectable?: boolean;
+  /** Announce changes to screen readers (status messages like "Copied."). */
+  live?: boolean;
 }) {
   return (
     <Text
       style={[type[v], center && { textAlign: 'center' }, style]}
       numberOfLines={numberOfLines}
       selectable={selectable}
+      accessibilityLiveRegion={live ? 'polite' : undefined}
       accessibilityRole={v === 'display' || v === 'title' ? 'header' : undefined}>
       {children}
     </Text>
@@ -125,22 +129,26 @@ export function Button({
   loading,
   style,
   accessibilityHint,
+  accessibilityLabel,
 }: {
   label: string;
   onPress: () => void;
-  kind?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'sos';
+  /** `link`: blue text, no background, for "Learn more ›"-style navigation. */
+  kind?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'sos' | 'link';
   disabled?: boolean;
   loading?: boolean;
   style?: StyleProp<ViewStyle>;
   accessibilityHint?: string;
+  /** Spoken label when the visible one is shortened. Defaults to `label`. */
+  accessibilityLabel?: string;
 }) {
   const bg =
     kind === 'primary' ? colors.accent : kind === 'sos' ? colors.sos : kind === 'danger' ? colors.dangerSoft : kind === 'secondary' ? colors.surface2 : 'transparent';
-  const fg = kind === 'primary' ? colors.accentInk : kind === 'sos' ? '#fff' : kind === 'danger' ? colors.danger : kind === 'ghost' ? colors.textDim : colors.text;
+  const fg = kind === 'primary' ? colors.accentInk : kind === 'sos' ? colors.sosInk : kind === 'danger' ? colors.danger : kind === 'ghost' ? colors.textDim : kind === 'link' ? colors.info : colors.text;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: !!disabled || !!loading, busy: !!loading }}
       disabled={disabled || loading}
@@ -152,9 +160,10 @@ export function Button({
         styles.button,
         { backgroundColor: bg, opacity: disabled ? 0.4 : pressed ? 0.8 : 1 },
         kind === 'secondary' && { borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+        kind === 'link' && styles.link,
         style,
       ]}>
-      {loading ? <ActivityIndicator color={fg} /> : <Text style={[styles.buttonText, { color: fg }]}>{label}</Text>}
+      {loading ? <ActivityIndicator color={fg} /> : <Text style={[styles.buttonText, { color: fg }, kind === 'link' && { textAlign: 'left' }]}>{label}</Text>}
     </Pressable>
   );
 }
@@ -165,18 +174,26 @@ export function Chip({
   onPress,
   emoji,
   disabled,
+  asButton,
+  accessibilityLabel,
+  style,
 }: {
   label: string;
   selected?: boolean;
   onPress?: () => void;
   emoji?: string;
   disabled?: boolean;
+  /** An action chip (e.g. quick log) rather than a selectable option. */
+  asButton?: boolean;
+  accessibilityLabel?: string;
+  /** Layout overrides, e.g. `{ flex: 1 }` for a row of equal-width chips. */
+  style?: StyleProp<ViewStyle>;
 }) {
   return (
     <Pressable
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked: !!selected, disabled: !!disabled }}
-      accessibilityLabel={label}
+      accessibilityRole={asButton ? 'button' : 'checkbox'}
+      accessibilityState={asButton ? { disabled: !!disabled } : { checked: !!selected, disabled: !!disabled }}
+      accessibilityLabel={accessibilityLabel ?? label}
       disabled={disabled}
       onPress={() => {
         tap();
@@ -186,6 +203,7 @@ export function Chip({
         styles.chip,
         selected && { backgroundColor: colors.accentSoft, borderColor: colors.accent },
         { opacity: disabled ? 0.4 : pressed ? 0.75 : 1 },
+        style,
       ]}>
       <Text style={[styles.chipText, selected && { color: colors.accent }]}>
         {emoji ? `${emoji}  ` : ''}
@@ -381,14 +399,15 @@ const styles = StyleSheet.create({
   content: { width: '100%', maxWidth: MAX_WIDTH, padding: space.xl, gap: space.lg },
   footer: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', paddingHorizontal: space.xl, paddingBottom: space.lg, paddingTop: space.sm, gap: space.sm },
   card: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: space.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border, gap: space.sm },
-  button: { minHeight: 52, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl },
-  buttonText: { fontSize: 16, fontWeight: '600' },
-  chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, justifyContent: 'center' },
-  chipText: { color: colors.text, fontSize: 15 },
+  button: { minHeight: 56, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl },
+  buttonText: { fontSize: 18, fontWeight: '700', textAlign: 'center' },
+  link: { minHeight: 48, paddingHorizontal: 0, alignItems: 'flex-start' },
+  chip: { minHeight: 48, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, justifyContent: 'center' },
+  chipText: { color: colors.text, fontSize: 16 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   scaleRow: { flexDirection: 'row', gap: 6 },
-  scaleItem: { flex: 1, minHeight: 44, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface },
-  scaleText: { color: colors.text, fontSize: 16, fontWeight: '600' },
-  input: { backgroundColor: colors.surface, color: colors.text, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, paddingHorizontal: space.lg, paddingVertical: 14, fontSize: 16 },
-  listRow: { minHeight: 52, paddingVertical: space.sm, flexDirection: 'row', alignItems: 'center' },
+  scaleItem: { flex: 1, minHeight: 52, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface },
+  scaleText: { color: colors.text, fontSize: 18, fontWeight: '600' },
+  input: { backgroundColor: colors.surface, color: colors.text, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, paddingHorizontal: space.lg, paddingVertical: 15, fontSize: 17 },
+  listRow: { minHeight: 56, paddingVertical: space.sm, flexDirection: 'row', alignItems: 'center' },
 });

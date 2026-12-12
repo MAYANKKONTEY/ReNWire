@@ -18,8 +18,8 @@ export function EvidencePill({ evidence }: { evidence: Evidence }) {
 
 export function WhenPill({ when }: { when: string }) {
   return (
-    <View style={[styles.pill, { borderColor: colors.accent, backgroundColor: colors.accentSoft }]}>
-      <Text style={[styles.pillText, { color: colors.accent }]}>{when}</Text>
+    <View style={[styles.pill, { borderColor: colors.info, backgroundColor: colors.infoSoft }]}>
+      <Text style={[styles.pillText, { color: colors.info }]}>{when}</Text>
     </View>
   );
 }
@@ -62,7 +62,7 @@ export function DailyFactCard({ habit, fact }: { habit: HabitKey; fact: DailyFac
         {fact.kind === 'better' ? <WhenPill when={fact.when} /> : null}
         <EvidencePill evidence={fact.evidence} />
       </Row>
-      <Button kind="ghost" label="What it does & what comes back ›" onPress={() => openLearn(habit)} style={{ minHeight: 40 }} />
+      <Button kind="link" label="Learn more ›" accessibilityLabel="What it does & what comes back" onPress={() => openLearn(habit)} />
     </Card>
   );
 }

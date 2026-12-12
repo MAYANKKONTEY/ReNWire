@@ -7,8 +7,20 @@ import { useOnboarding } from '@/store/onboarding';
 export default function Why() {
   const { whyNote, displayName, set } = useOnboarding();
   return (
-    <Screen footer={<Button label="See my plan" disabled={whyNote.trim().length < 3} onPress={() => router.push('/onboarding/priority')} />}>
-      <StepHeader step={4} of={5} title="Why are you doing this?" subtitle="Write it to yourself. You’ll see it in the moments that matter most." />
+    <Screen
+      footer={
+        <Button
+          label={whyNote.trim() ? 'See my plan' : 'Skip for now'}
+          kind={whyNote.trim() ? 'primary' : 'secondary'}
+          onPress={() => router.push('/onboarding/priority')}
+        />
+      }>
+      <StepHeader
+        step={4}
+        of={5}
+        title="Why are you doing this?"
+        subtitle="Write it to yourself. You’ll see it during SOS, when it matters most. Optional — you can add or change it later in Settings."
+      />
       <Field
         label="My reason"
         multiline

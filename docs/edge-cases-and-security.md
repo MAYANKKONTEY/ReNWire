@@ -35,6 +35,8 @@ Modules are listed in build order. Each section lists what the code handles and 
 
 **Edge cases handled**
 - Can't continue without at least one habit. Numbers are range-checked: frequency 0–200 per day, years 0–80, costs and minutes ≥ 0. Comma decimals are accepted.
+- Frequency can be set with quick chips ("A few times a week" = 0.3/day … "20+ a day" = 25/day) or typed. Years and cost are optional and hidden behind "+ Add …"; a blank years field is stored as 0 and only validated when filled in.
+- The "why" step is optional ("Skip for now"). The note can be added or changed later in Settings, where it is encrypted the same way.
 - Custom habits must have a name. "Drugs" must list at least one substance.
 - Removing a habit also removes its trigger links in other drafts.
 - **Safety screen:**

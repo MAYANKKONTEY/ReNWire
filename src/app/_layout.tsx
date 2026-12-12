@@ -1,3 +1,6 @@
+import { AmaticSC_700Bold } from '@expo-google-fonts/amatic-sc/700Bold';
+import { PixelifySans_600SemiBold } from '@expo-google-fonts/pixelify-sans/600SemiBold';
+import { useFonts } from 'expo-font';
 import { DarkTheme, router, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -17,7 +20,7 @@ import { useData } from '@/store/data';
 import { useLock } from '@/store/lock';
 import { usePrefs } from '@/store/prefs';
 import { useSession } from '@/store/session';
-import { colors } from '@/theme';
+import { colors, FONT_FILES } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -30,6 +33,8 @@ const navTheme = {
 initPwa();
 
 export default function RootLayout() {
+  // Title fonts (free, OFL). If they fail to load, text falls back to the system font.
+  const [fontsLoaded, fontError] = useFonts({ [FONT_FILES.display]: AmaticSC_700Bold, [FONT_FILES.pixel]: PixelifySans_600SemiBold });
   const ready = useSession((s) => s.ready);
   const userId = useSession((s) => s.userId);
   const pendingInvite = useSession((s) => s.pendingInviteToken);
@@ -85,7 +90,8 @@ export default function RootLayout() {
   }, []);
 
   const signedIn = !!userId;
-  const booting = !ready || !lockHydrated || (signedIn && (status === 'idle' || status === 'loading'));
+  const fontsReady = fontsLoaded || !!fontError;
+  const booting = !fontsReady || !ready || !lockHydrated || (signedIn && (status === 'idle' || status === 'loading'));
 
   useEffect(() => {
     if (!booting) SplashScreen.hideAsync().catch(() => {});
